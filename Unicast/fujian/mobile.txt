@@ -1,3 +1,4 @@
+【来源】https://github.com/xisohi/CHINA-IPTV
 央视,#genre#
 CCTV1,http://183.251.61.207/PLTV/88888888/224/3221225812/index.m3u8
 CCTV1,http://183.251.61.207/PLTV/88888888/224/3221225922/index.m3u8
@@ -64,6 +65,8 @@ CCTV15,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227270/index.m3u8
 CCTV15,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221225818/index.m3u8
 CCTV16,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227125/index.m3u8
 CCTV16,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227148/index.m3u8
+CCTV16 4K,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227510/index.m3u8
+CCTV16 4K,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227162/index.m3u8
 CCTV17,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221226986/index.m3u8
 CCTV17,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221226990/index.m3u8
 CGTN,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221225822/index.m3u8
@@ -87,6 +90,7 @@ CGTN纪录,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221225813/index.m3u8
 东方卫视,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221225828/index.m3u8
 东方卫视,http://183.251.61.207/PLTV/88888888/224/3221225828/index.m3u8
 东方卫视,http://183.251.61.207/PLTV/88888888/224/3221225936/index.m3u8
+东方卫视4K,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227570/index.m3u8
 甘肃卫视,http://183.251.61.207/PLTV/88888888/224/3221225845/index.m3u8
 甘肃卫视,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227262/index.m3u8
 广东卫视,http://183.251.61.207/PLTV/88888888/224/3221225824/index.m3u8
@@ -116,12 +120,14 @@ CGTN纪录,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221225813/index.m3u8
 湖南卫视,http://183.251.61.207/PLTV/88888888/224/3221225935/index.m3u8
 湖南卫视,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227232/index.m3u8
 湖南卫视,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221225827/index.m3u8
+湖南卫视4K,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227549/index.m3u8
 吉林卫视,http://183.251.61.207/PLTV/88888888/224/3221225851/index.m3u8
 吉林卫视,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227099/index.m3u8
 江苏卫视,http://183.251.61.207/PLTV/88888888/224/3221225847/index.m3u8
 江苏卫视,http://183.251.61.207/PLTV/88888888/224/3221225930/index.m3u8
 江苏卫视,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227160/index.m3u8
 江苏卫视,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221225847/index.m3u8
+江苏卫视4K,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227423/index.m3u8
 江西卫视,http://183.251.61.207/PLTV/88888888/224/3221225834/index.m3u8
 江西卫视,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227209/index.m3u8
 江西卫视,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221225834/index.m3u8
@@ -141,6 +147,7 @@ CGTN纪录,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221225813/index.m3u8
 山东卫视,http://183.251.61.207/PLTV/88888888/224/3221225943/index.m3u8
 山东卫视,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227236/index.m3u8
 山东卫视,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221225843/index.m3u8
+山东卫视4K,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227568/index.m3u8
 山西卫视,http://183.251.61.207/PLTV/88888888/224/3221225839/index.m3u8
 山西卫视,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227258/index.m3u8
 山西卫视,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221225839/index.m3u8
@@ -155,6 +162,7 @@ CGTN纪录,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221225813/index.m3u8
 四川卫视,http://183.251.61.207/PLTV/88888888/224/3221225835/index.m3u8
 四川卫视,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227182/index.m3u8
 四川卫视,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221225835/index.m3u8
+四川卫视4K,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227427/index.m3u8
 天津卫视,http://183.251.61.207/PLTV/88888888/224/3221225830/index.m3u8
 天津卫视,http://183.251.61.207/PLTV/88888888/224/3221225941/index.m3u8
 天津卫视,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227205/index.m3u8
@@ -170,6 +178,7 @@ CGTN纪录,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221225813/index.m3u8
 浙江卫视,http://183.251.61.207/PLTV/88888888/224/3221225934/index.m3u8
 浙江卫视,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227193/index.m3u8
 浙江卫视,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221225825/index.m3u8
+浙江卫视4K,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227564/index.m3u8
 
 地方,#genre#
 北京KAKU少儿,http://183.251.61.207/PLTV/88888888/224/3221225871/index.m3u8
@@ -186,7 +195,7 @@ CGTN纪录,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221225813/index.m3u8
 福建新闻,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227180/index.m3u8
 福建新闻,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227153/index.m3u8
 厦门卫视,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221226781/index.m3u8
-嘉佳卡通,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227230/index.m3u8
+广东嘉佳卡通,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227230/index.m3u8
 三沙卫视,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227172/index.m3u8
 金鹰卡通,http://183.251.61.207/PLTV/88888888/224/3221225870/index.m3u8
 金鹰卡通,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227018/index.m3u8
@@ -231,9 +240,7 @@ BESTV体育,http://183.251.61.207/PLTV/88888888/224/3221225912/index.m3u8
 CGTN2,http://183.251.61.207/PLTV/88888888/224/3221225822/index.m3u8
 BESTV2,http://183.251.61.207/PLTV/88888888/224/3221225907/index.m3u8
 BESTV汽车,http://183.251.61.207/PLTV/88888888/224/3221225913/index.m3u8
-CCTV4K,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227510/index.m3u8
 BESTV体育5+,http://183.251.61.207/PLTV/88888888/224/3221225915/index.m3u8
-CCTV164K,http://ott.fj.chinamobile.com/PLTV/88888888/224/3221227162/index.m3u8
 NEWTV搏击,http://183.251.61.207/PLTV/88888888/224/3221225895/index.m3u8
 NEWTV大剧,http://183.251.61.207/PLTV/88888888/224/3221225889/index.m3u8
 NEWTV电影,http://183.251.61.207/PLTV/88888888/224/3221225891/index.m3u8

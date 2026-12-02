@@ -171,6 +171,7 @@ CGTN,http://hwottcdn.ln.chinamobile.com/PLTV/11/224/3221226172/index.m3u8
 重庆卫视,http://hwottcdn.ln.chinamobile.com/PLTV/11/224/3221226737/index.m3u8
 重庆卫视,http://zteottcdn.ln.chinamobile.com/PLTV/11/224/3221227580/index.m3u8?servicetype=1
 重庆卫视,http://zteottcdn.ln.chinamobile.com/PLTV/11/224/3221227618/index.m3u8?servicetype=1
+重庆卫视4K,http://hwottcdn1.ln.chinamobile.com/PLTV/88888888/224/3221227671/index.m3u8
 东方卫视,http://hwottcdn.ln.chinamobile.com/PLTV/11/224/3221227476/index.m3u8
 东方卫视,http://hwottcdn.ln.chinamobile.com/PLTV/11/224/3221226187/index.m3u8
 东方卫视,http://hwottcdn.ln.chinamobile.com/PLTV/11/224/3221226697/index.m3u8
@@ -204,6 +205,7 @@ CGTN,http://hwottcdn.ln.chinamobile.com/PLTV/11/224/3221226172/index.m3u8
 贵州卫视,http://hwottcdn.ln.chinamobile.com/PLTV/11/224/3221226164/index.m3u8
 贵州卫视,http://hwottcdn.ln.chinamobile.com/PLTV/11/224/3221226874/index.m3u8
 贵州卫视,http://zteottcdn.ln.chinamobile.com/PLTV/11/224/3221227564/index.m3u8?servicetype=1
+贵州卫视4K,http://hwottcdn1.ln.chinamobile.com/PLTV/88888888/224/3221227674/index.m3u8
 海南卫视,http://hwottcdn.ln.chinamobile.com/PLTV/11/224/3221227601/index.m3u8
 海南卫视,http://hwottcdn.ln.chinamobile.com/PLTV/11/224/3221226140/index.m3u8
 海南卫视,http://hwottcdn.ln.chinamobile.com/PLTV/11/224/3221226801/index.m3u8
@@ -268,6 +270,7 @@ CGTN,http://hwottcdn.ln.chinamobile.com/PLTV/11/224/3221226172/index.m3u8
 江西卫视,http://hwottcdn.ln.chinamobile.com/PLTV/11/224/3221226788/index.m3u8
 江西卫视,http://zteottcdn.ln.chinamobile.com/PLTV/11/224/3221227598/index.m3u8?servicetype=1
 江西卫视,http://zteottcdn.ln.chinamobile.com/PLTV/11/224/3221227619/index.m3u8?servicetype=1
+江西卫视4K,http://hwottcdn1.ln.chinamobile.com/PLTV/88888888/224/3221227769/index.m3u8
 辽宁卫视,http://hwottcdn.ln.chinamobile.com/PLTV/11/224/3221226156/index.m3u8
 辽宁卫视,http://hwottcdn.ln.chinamobile.com/PLTV/11/224/3221226689/index.m3u8
 辽宁卫视,http://hwottcdn.ln.chinamobile.com/PLTV/11/224/3221227242/index.m3u8
@@ -278,6 +281,7 @@ CGTN,http://hwottcdn.ln.chinamobile.com/PLTV/11/224/3221226172/index.m3u8
 辽宁卫视,http://hwottcdn.ln.chinamobile.com/PLTV/11/224/3221226141/index.m3u8
 辽宁卫视,http://zteottcdn.ln.chinamobile.com/PLTV/11/224/3221227570/index.m3u8?servicetype=1
 辽宁卫视,http://zteottcdn.ln.chinamobile.com/PLTV/11/224/3221227609/index.m3u8?servicetype=1
+辽宁卫视4K,http://hwottcdn1.ln.chinamobile.com/PLTV/88888888/224/3221227741/index.m3u8
 内蒙古卫视,http://hwottcdn.ln.chinamobile.com/PLTV/11/224/3221227585/index.m3u8
 内蒙古卫视,http://hwottcdn.ln.chinamobile.com/PLTV/11/224/3221226155/index.m3u8
 内蒙古卫视,http://zteottcdn.ln.chinamobile.com/PLTV/11/224/3221227585/index.m3u8?servicetype=1
@@ -327,6 +331,7 @@ CGTN,http://hwottcdn.ln.chinamobile.com/PLTV/11/224/3221226172/index.m3u8
 天津卫视,http://hwottcdn.ln.chinamobile.com/PLTV/11/224/3221226742/index.m3u8
 天津卫视,http://zteottcdn.ln.chinamobile.com/PLTV/11/224/3221227582/index.m3u8?servicetype=1
 天津卫视,http://zteottcdn.ln.chinamobile.com/PLTV/11/224/3221227600/index.m3u8?servicetype=1
+天津卫视4K,http://hwottcdn1.ln.chinamobile.com/PLTV/88888888/224/3221227744/index.m3u8
 西藏卫视,http://hwottcdn.ln.chinamobile.com/PLTV/11/224/3221227533/index.m3u8
 西藏卫视,http://zteottcdn.ln.chinamobile.com/PLTV/11/224/3221227533/index.m3u8?servicetype=1
 西藏卫视,http://zteottcdn.ln.chinamobile.com/PLTV/11/224/3221227594/index.m3u8?servicetype=1

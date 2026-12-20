@@ -356,6 +356,17 @@
         <td><a href="./Multicast/shanxi/broadent.txt">🌐暂无</a></td>
     </tr>
     <tr>
+        <td>深圳</td>
+        <td><a href="./Unicast/shenzhen/unicom.txt">🔗单播</a></td>
+        <td><a href="./Multicast/shenzhen/unicom.txt">🛰️组播</a></td>
+        <td><a href="./Unicast/shenzhen/mobile.txt">🔗单播</a></td>
+        <td><a href="./Multicast/shenzhen/mobile.txt">🛰️组播</a></td>
+        <td><a href="./Unicast/shenzhen/telecom.txt">🔗单播</a></td>
+        <td><a href="./Multicast/shenzhen/telecom.txt">🛰️组播</a></td>
+        <td><a href="./Unicast/shenzhen/broadent.txt">🔗单播</a></td>
+        <td><a href="./Multicast/shenzhen/broadent.txt">🛰️组播</a></td>
+    </tr>
+    <tr>
         <td>四川</td>
         <td><a href="./Unicast/sichuan/unicom.txt">🔗单播</a></td>
         <td><a href="./Multicast/sichuan/unicom.txt">🛰️组播</a></td>

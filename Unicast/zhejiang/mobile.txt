@@ -187,3 +187,4 @@ CCTV中学生,http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/322123632
 DRAMA,http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221236208/index.m3u8
 MOVIE,http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221236157/index.m3u8
 Y+,http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221229999/1/index.m3u8?fmt=ts2hls
+温州经济科技,http://hwltc.tv.cdn.zj.chinamobile.com/PLTV/88888888/224/3221236915/index.m3u8?fmt=ts2hls

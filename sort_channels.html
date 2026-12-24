@@ -875,43 +875,67 @@ CGTN纪录
         }
     }
 
-    // parseTXT原始版本（不去重，只解析）
+    // parseTXT原始版本（不去重，只解析），返回 [{name, url}]
     function parseTXTRaw(content) {
         const lines = content.split('\n');
         const channels = [];
         lines.forEach(line => {
             line = line.trim();
-            if (line && !line.includes(',#genre#')) {
-                const parts = line.split(',');
-                if (parts.length >= 2 && parts[1].trim()) {
-                    channels.push(line);
-                }
-            }
+            if (!line || line.includes(',#genre#')) return;
+            const idx = line.indexOf(',');
+            if (idx === -1) return;
+            const name = line.substring(0, idx).trim();
+            const url = line.substring(idx + 1).trim();
+            if (name && url) channels.push({ name: name, url: url });
         });
         return channels;
     }
 
-    // parseM3U原始版本（不去重，只解析）
+    // 取 #EXTINF 中引号外第一个逗号之后的全部内容 —— 这才是频道名（标题）
+    function extinfTitle(line) {
+        let inQuote = false;
+        for (let i = 0; i < line.length; i++) {
+            const ch = line[i];
+            if (ch === '"') {
+                inQuote = !inQuote;
+            } else if (ch === ',' && !inQuote) {
+                const rest = line.substring(i + 1);
+                // 兼容不规范写法：#EXTINF:01,group-title="央视" tvg-name="CCTV1",台名
+                // 逗号紧跟时长、属性被挤到逗号后，此时真正的标题在下一个逗号之后
+                const m = rest.match(/^\s*(?:[A-Za-z0-9_.-]+\s*=\s*"[^"]*"\s*)+,/);
+                return m ? rest.substring(m[0].length).trim() : rest.trim();
+            }
+        }
+        return '';
+    }
+
+    // 频道名取标题；只有标题为空时才退回 tvg-name
+    function extinfName(line) {
+        const title = extinfTitle(line);
+        if (title) return title;
+        const m = line.match(/tvg-name="([^"]*)"/);
+        return m ? m[1].trim() : '';
+    }
+
+    // parseM3U原始版本（不去重，只解析），返回 [{name, url}]
     function parseM3URaw(content) {
         const lines = content.split('\n');
         const channels = [];
         for (let i = 0; i < lines.length; i++) {
             const line = lines[i].trim();
-            if (line.startsWith('#EXTINF:-1')) {
-                let name = '';
-                const nameMatch = line.match(/tvg-name="([^"]*)"/);
-                if (nameMatch) name = nameMatch[1];
-                else {
-                    const lastComma = line.lastIndexOf(',');
-                    if (lastComma !== -1) name = line.substring(lastComma + 1).trim();
-                }
-                if (i + 1 < lines.length) {
-                    let url = lines[i + 1].trim();
-                    if (url && !url.startsWith('#')) {
-                        channels.push(`${name},${url}`);
-                    }
-                }
+            if (!line.startsWith('#EXTINF:')) continue;   // 兼容 #EXTINF:-1 与 #EXTINF:01
+            const name = extinfName(line);
+            // 往后找地址：跳过空行和 #EXTVLCOPT / #KODIPROP 这类附属标签
+            let url = '';
+            for (let j = i + 1; j < lines.length; j++) {
+                const s = lines[j].trim();
+                if (!s) continue;                    // 空行：继续往下找
+                if (s.startsWith('#EXTINF')) break;  // 碰到下一条，本条没有地址
+                if (s.startsWith('#')) continue;     // 附属标签：跳过
+                url = s;
+                break;
             }
+            if (name && url) channels.push({ name: name, url: url });
         }
         return channels;
     }
@@ -1070,36 +1094,33 @@ CGTN纪录
                 if (file.type === 'm3u' || file.type === 'm3u8') channels = parseM3URaw(file.content);
                 else channels = parseTXTRaw(file.content);
 
-                channels.forEach(channel => {
+                channels.forEach(ch => {
                     totalRawCount++;
-                    const parts = channel.split(',');
-                    if (parts.length >= 2) {
-                        const url = parts.slice(1).join(',');
-                        const originalName = parts[0];
+                    const url = ch.url;
+                    const originalName = ch.name;
+                    if (!url) return;
 
-                        if (!seenUrls.has(url)) {
-                            seenUrls.set(url, {
-                                originalName: originalName,
-                                url: url,
-                                fileName: file.name,
-                                channel: channel
-                            });
-                            allChannels.push({
-                                originalLine: channel,
-                                originalName: originalName,
-                                url: url,
-                                fileName: file.name
-                            });
-                        } else {
-                            const first = seenUrls.get(url);
-                            urlDupList.push({
-                                url: url,
-                                originalName: originalName,
-                                fileName: file.name,
-                                firstFileName: first.fileName,
-                                firstOriginalName: first.originalName
-                            });
-                        }
+                    if (!seenUrls.has(url)) {
+                        seenUrls.set(url, {
+                            originalName: originalName,
+                            url: url,
+                            fileName: file.name
+                        });
+                        allChannels.push({
+                            originalLine: `${originalName},${url}`,
+                            originalName: originalName,
+                            url: url,
+                            fileName: file.name
+                        });
+                    } else {
+                        const first = seenUrls.get(url);
+                        urlDupList.push({
+                            url: url,
+                            originalName: originalName,
+                            fileName: file.name,
+                            firstFileName: first.fileName,
+                            firstOriginalName: first.originalName
+                        });
                     }
                 });
             });
@@ -1146,18 +1167,17 @@ CGTN纪录
                 }
             }
 
-            const unmatchedLines = mappedItems
-                .filter(item => !matchedLines.has(item.line))
-                .map(item => item.line);
+            const unmatchedItems = mappedItems.filter(item => !matchedLines.has(item.line));
+            const unmatchedLines = unmatchedItems.map(item => item.line);
 
             if (unmatchedLines.length > 0) {
                 sortedContent.push('其它,#genre#');
                 const groupedChannels = {};
-                unmatchedLines.forEach(line => {
-                    const parts = line.split(',');
-                    const channelName = parts.length >= 2 ? parts[0] : '未知';
+                // 用解析出的名字分组，避免从「名称,地址」里反解（名字可能含逗号）
+                unmatchedItems.forEach(item => {
+                    const channelName = item.mappedName || '未知';
                     if (!groupedChannels[channelName]) groupedChannels[channelName] = [];
-                    groupedChannels[channelName].push(line);
+                    groupedChannels[channelName].push(item.line);
                 });
                 const sortedChannelNames = Object.keys(groupedChannels).sort((a, b) => {
                     const aNum = parseInt(a.replace(/\D/g, '')) || 0;

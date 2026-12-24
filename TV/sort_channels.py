@@ -78,6 +78,30 @@ def load_channel_mapping():
         print(f"加载映射表失败: {e}")
     return mapping
 
+def extinf_title(line):
+    """取 #EXTINF 中引号外第一个逗号之后的全部内容 —— 这才是频道名（标题）"""
+    in_quote = False
+    for i, ch in enumerate(line):
+        if ch == '"':
+            in_quote = not in_quote
+        elif ch == ',' and not in_quote:
+            rest = line[i + 1:]
+            # 兼容不规范写法：#EXTINF:01,group-title="央视" tvg-name="CCTV1",台名
+            # 逗号紧跟时长、属性被挤到逗号后，此时真正的标题在下一个逗号之后
+            m = re.match(r'\s*(?:[A-Za-z0-9_.-]+\s*=\s*"[^"]*"\s*)+,', rest)
+            if m:
+                return rest[m.end():].strip()
+            return rest.strip()
+    return ''
+
+def take_name(line):
+    """频道名取标题；只有标题为空时才退回 tvg-name"""
+    title = extinf_title(line)
+    if title:
+        return title
+    m = re.search(r'tvg-name="([^"]*)"', line)
+    return m.group(1).strip() if m else ''
+
 def parse_content(content):
     """
     解析内容，提取所有 (名称, URL) 列表，忽略分组信息。
@@ -90,15 +114,27 @@ def parse_content(content):
     if is_m3u:
         for i in range(len(lines)):
             line = lines[i].strip()
-            if line.startswith('#EXTINF:'):
-                # 提取名称
-                name_match = re.search(r'tvg-name="([^"]*)"', line)
-                name = name_match.group(1) if name_match else line.split(',')[-1].strip()
-                name = normalize_channel_name(name)
-                if i + 1 < len(lines):
-                    url = lines[i + 1].strip()
-                    if url and not url.startswith('#'):
-                        channels.append((name, url))
+            if not line.startswith('#EXTINF:'):
+                continue
+            # 名称取逗号后的标题，tvg-name 只作兜底
+            name = normalize_channel_name(take_name(line))
+            # 往后找地址：跳过空行和 #EXTVLCOPT / #KODIPROP 这类附属标签
+            j = i + 1
+            url = ''
+            while j < len(lines):
+                s = lines[j].strip()
+                if not s:                    # 空行：继续往下找
+                    j += 1
+                    continue
+                if s.startswith('#EXTINF'):  # 碰到下一条，本条没有地址
+                    break
+                if s.startswith('#'):        # 附属标签：跳过
+                    j += 1
+                    continue
+                url = s
+                break
+            if name and url and not url.startswith('#'):
+                channels.append((name, url))
     else:
         for line in lines:
             line = line.strip()

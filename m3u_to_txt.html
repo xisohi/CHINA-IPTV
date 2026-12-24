@@ -38,6 +38,32 @@
 </div>
 
 <script>
+    // 取 #EXTINF 中引号外第一个逗号之后的全部内容 —— 这才是频道名（标题）
+    function extinfTitle(line) {
+        let inQuote = false;
+        for (let i = 0; i < line.length; i++) {
+            const ch = line[i];
+            if (ch === '"') {
+                inQuote = !inQuote;
+            } else if (ch === ',' && !inQuote) {
+                const rest = line.substring(i + 1);
+                // 兼容不规范写法：#EXTINF:01,group-title="央视" tvg-name="CCTV1",台名
+                // 逗号紧跟时长、属性被挤到逗号后，此时真正的标题在下一个逗号之后
+                const m = rest.match(/^\s*(?:[A-Za-z0-9_.-]+\s*=\s*"[^"]*"\s*)+,/);
+                return m ? rest.substring(m[0].length).trim() : rest.trim();
+            }
+        }
+        return '';
+    }
+
+    // 频道名取标题；只有标题为空时才退回 tvg-name
+    function extinfName(line) {
+        const title = extinfTitle(line);
+        if (title) return title;
+        const m = line.match(/tvg-name="([^"]*)"/);
+        return m ? m[1].trim() : '';
+    }
+
     function parseM3UToTXT(m3uContent, keepGroups) {
         const lines = m3uContent.split('\n');
         const channels = {};
@@ -45,19 +71,26 @@
 
         for (let i = 0; i < lines.length; i++) {
             const line = lines[i].trim();
-            if (line.startsWith('#EXTINF:-1')) {
-                const groupMatch = line.match(/group-title="([^"]*)"/);
-                const nameMatch = line.match(/tvg-name="([^"]*)"/);
-                const group = groupMatch ? groupMatch[1] : currentGroup;
-                const name = nameMatch ? nameMatch[1] : line.split(',').pop();
-                const url = lines[i + 1] ? lines[i + 1].trim() : '';
-
-                if (!channels[group]) {
-                    channels[group] = [];
-                }
-                channels[group].push(`${name},${url}`);
-                currentGroup = group;
+            if (!line.startsWith('#EXTINF:')) continue;   // 兼容 #EXTINF:-1 与 #EXTINF:01
+            const groupMatch = line.match(/group-title="([^"]*)"/);
+            const group = groupMatch ? groupMatch[1] : currentGroup;
+            const name = extinfName(line);
+            // 往后找地址：跳过空行和 #EXTVLCOPT / #KODIPROP 这类附属标签
+            let url = '';
+            for (let j = i + 1; j < lines.length; j++) {
+                const s = lines[j].trim();
+                if (!s) continue;                    // 空行：继续往下找
+                if (s.startsWith('#EXTINF')) break;  // 碰到下一条，本条没有地址
+                if (s.startsWith('#')) continue;     // 附属标签：跳过
+                url = s;
+                break;
             }
+            if (!name || !url) continue;
+            if (!channels[group]) {
+                channels[group] = [];
+            }
+            channels[group].push(`${name},${url}`);
+            currentGroup = group;
         }
 
         let txtContent = '';
@@ -83,11 +116,17 @@
 
         for (const line of lines) {
             const trimmedLine = line.trim();
-                            if (trimmedLine.endsWith(',#genre#')) {
-                currentGenre = trimmedLine.replace(',#genre#', '');
+            if (trimmedLine.endsWith(',#genre#')) {
+                currentGenre = trimmedLine.replace(',#genre#', '').trim();
             } else if (trimmedLine && !trimmedLine.startsWith('#')) {
-                const [channelName, channelUrl] = trimmedLine.split(',');
-                const tvgLogo = `https://iptv.xisohi.dpdns.org/logo/${channelName}.png`;
+                // 只按第一个逗号切分，地址里带逗号也不会被截断
+                const commaIdx = trimmedLine.indexOf(',');
+                if (commaIdx === -1) continue;
+                const channelName = trimmedLine.substring(0, commaIdx).trim();
+                const channelUrl = trimmedLine.substring(commaIdx + 1).trim();
+                if (!channelName || !channelUrl) continue;
+                // 中文/空格台名要编码，否则含空格、+、# 的名字会拼出坏地址
+                const tvgLogo = `https://iptv.xisohi.dpdns.org/logo/${encodeURIComponent(channelName)}.png`;
                 if (keepGroups) {
                     m3uContent += `#EXTINF:-1 group-title="${currentGenre}" tvg-name="${channelName}" tvg-logo="${tvgLogo}" epg-url="${epgUrl || defaultEpgUrl}",${channelName}\n`;
                 } else {

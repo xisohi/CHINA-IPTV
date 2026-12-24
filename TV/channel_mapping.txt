@@ -23,6 +23,7 @@ CCTV44K,CCTV4 4K
 CCTV4EUO,CCTV4欧洲
 CCTV4欧州,CCTV4欧洲
 CCTV4欧洲,CCTV4欧洲
+央视欧洲,CCTV4欧洲
 CCTV4HD欧洲,CCTV4欧洲
 CCTV4中文国际欧州,CCTV4欧洲
 CCTV4中文国际欧洲,CCTV4欧洲
@@ -31,6 +32,7 @@ CCTV4AME,CCTV4美洲
 CCTV4美州,CCTV4美洲
 CCTV4美洲,CCTV4美洲
 CCTV4HD美洲,CCTV4美洲
+央视美洲,CCTV4美洲
 CCTV4中文国际美州,CCTV4美洲
 CCTV4中文国际美洲,CCTV4美洲
 CCTV4中文国际美洲,CCTV4美洲
@@ -454,6 +456,7 @@ TVS5,广东少儿
 湖南国际
 湖南新闻
 吉林综艺,吉林综艺·文化
+吉林延边卫视,延边卫视
 江西教育
 江西都市
 江西经济生活,江西经济·生活

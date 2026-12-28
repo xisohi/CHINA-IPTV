@@ -242,7 +242,7 @@
         <td><a href="./Multicast/jiangsu/mobile.txt">🌐暂无</a></td>
         <td><a href="./Unicast/jiangsu/telecom.txt">🔗单播</a></td>
         <td><a href="./Multicast/jiangsu/telecom.txt">🛰️组播</a></td>
-        <td><a href="./Unicast/jiangsu/broadent.txt">🌐暂无</a></td>
+        <td><a href="./Unicast/jiangsu/broadent.txt">🔗单播</a></td>
         <td><a href="./Multicast/jiangsu/broadent.txt">🌐暂无</a></td>
     </tr>
     <tr>

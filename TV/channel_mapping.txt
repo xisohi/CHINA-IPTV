@@ -155,7 +155,7 @@ CGTN英语,CGTN
 CGTN英语,CGTN
 国视英语,CGTN
 CGTN,CGTN
-CGTN西班牙语,CGTN西语
+CGNT西语,CGTN西语
 CGTN西班牙语,CGTN西语
 CGTN西班牙语,CGTN西语
 CGTN西班牙,CGTN西语
@@ -167,6 +167,7 @@ cgtnfrench,CGTN法语
 CGTNFrancais,CGTN法语
 CGTN法语,CGTN法语
 CGTN法语,CGTN法语
+CGNT法语,CGTN法语
 国视法语,CGTN法语
 cgtnru,CGTN俄语
 CGTNRussian,CGTN俄语

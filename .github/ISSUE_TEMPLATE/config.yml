@@ -1,5 +1,8 @@
+# 关闭「空白 issue」入口：访客只能从下面的表单里选，不能自己开一张空表单
 blank_issues_enabled: false
+
+# 模板选择页底部的引导链接（点出去，不在仓库里新建）
 contact_links:
   - name: 讨论区（提问 / 交流 / 求源）
     url: https://github.com/xisohi/CHINA-IPTV/discussions
-    about: 使用类问题、求源、闲聊请发讨论区，issue 只留给源失效反馈。
+    about: 使用类问题、求源、闲聊请发讨论区；issue 只留给源失效反馈。

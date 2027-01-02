@@ -8,11 +8,12 @@ body:
   - type: markdown
     attributes:
       value: |
-        提交前请先做完这三步，否则很难定位：
+        提交前请先做完这几步，否则很难定位：
 
         1. 换一个播放器（PotPlayer / TiviMate / 酷9 / 影视仓）再试一次，排除播放器兼容问题
-        2. `ping` 一下地址里的 IP，确认网络可达
-        3. 如果是带 `?fcc=` 的地址，先去掉 `?fcc=...` 只留纯组播地址对比一次
+        2. **组播**：`ping` 一下地址里的 IP，确认在网络可达范围；带 `?fcc=` 的，先去掉 `?fcc=...` 只留纯组播地址对比一次
+        3. **单播**：先确认 `http://IP:端口` 这一段本身能通（浏览器直接打开看有没有报错页），再确认后面的组播路径在对方网络上是否存在
+        4. 同一条源尽量**组播和单播两个地址都测一遍**，只坏一边说明是那条链路的问题，不是频道本身没了
 
   - type: dropdown
     id: province
@@ -63,7 +64,19 @@ body:
         - 电信
         - 联通
         - 移动
-        - 其他 / 自建代理
+        - 广电
+    validations:
+      required: true
+
+  - type: dropdown
+    id: source_kind
+    attributes:
+      label: 源类型
+      description: 组播是运营商内网才通的地址，单播是 http/udp 代理或公网可拉的地址，两者排查方向完全不同
+      options:
+        - 组播（rtp:// 或 igmp://）
+        - 单播（http:// 或 udp://）
+        - 分不清 / 两种都试过
     validations:
       required: true
 
@@ -80,9 +93,11 @@ body:
     id: url
     attributes:
       label: 出问题的播放地址
-      description: 从列表里原样复制，不要手改
+      description: 从列表里原样复制，不要手改。组播填 rtp:// 开头的，单播填 http:// 或 udp:// 开头的；两种都失效就各填一条
       render: text
-      placeholder: rtp://239.76.253.151:9000
+      placeholder: |
+        组播：rtp://239.76.253.151:9000
+        单播：http://14.221.177.26:4022/udp/239.77.0.233:5146
     validations:
       required: true
 

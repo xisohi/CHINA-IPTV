@@ -3,6 +3,3 @@ contact_links:
   - name: 讨论区（提问 / 交流 / 求源）
     url: https://github.com/xisohi/CHINA-IPTV/discussions
     about: 使用类问题、求源、闲聊请发讨论区，issue 只留给源失效反馈。
-  - name: 使用说明 / 常见问题
-    url: https://github.com/xisohi/CHINA-IPTV#readme
-    about: 列表怎么用、m3u 与 txt 怎么互转、节目单怎么配，先看 README，避免重复提问。

@@ -1,0 +1,49 @@
+name: 使用提问
+description: 列表怎么用、m3u 与 txt 怎么转、节目单怎么配、页面脚本报错等
+title: "[提问] "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提问前请先翻一遍 README。只说“不能用”“都是坏的”这种没法处理，
+        请把**具体哪一条、在哪一步、报什么错**写清楚。
+
+  - type: dropdown
+    id: topic
+    attributes:
+      label: 问题类型
+      options:
+        - 列表使用（哪条源好用、怎么导入播放器）
+        - m3u / txt 格式转换
+        - 节目单 EPG
+        - 网页工具（sort_channels / m3u_to_txt）报错
+        - 部署 / Pages 不生效
+        - 其他
+    validations:
+      required: true
+
+  - type: textarea
+    id: detail
+    attributes:
+      label: 具体问题
+      description: 你在做什么 → 期望的结果 → 实际发生了什么
+      placeholder: |
+        我在用 m3u_to_txt 把上海联通的 m3u 转成 txt，
+        期望分组保留 tvg-name，实际输出的组名变成了 group-title 原值……
+    validations:
+      required: true
+
+  - type: textarea
+    id: tried
+    attributes:
+      label: 已经试过的办法
+      description: 可选，但写了能少一轮来回
+
+  - type: input
+    id: env
+    attributes:
+      label: 环境
+      placeholder: Windows 11 / Edge 131 / 酷9 1.2.3
+    validations:
+      required: true
